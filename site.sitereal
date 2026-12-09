@@ -12,7 +12,7 @@
     "hosting": {
       "target": "apache",
       "actions": {
-        "github": false,
+        "github": true,
         "host": true
       },
       "how": "upload",
