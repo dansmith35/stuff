@@ -1,0 +1,317 @@
+---
+---
+<div class="filter-container" builder-data-element="container">
+  <slot />
+</div>
+<style>
+  /* Filter */
+  .panel {
+    display: none;
+    padding: 0px;
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  .active {
+    display: block;
+  }
+
+  .gallery-item-one {
+    position: relative;
+    & figcaption {
+      color: transparent;
+    }
+    /* Accessibility enhancements */
+    &:focus-within {
+      outline: 3px solid #007bff;
+      outline-offset: 2px;
+    }
+    & figure {
+      aspect-ratio: 1;
+      overflow: hidden;
+      margin: 0;
+      border-radius: calc(var(--radius) * 2);
+    }
+    & img {
+      transition: transform 0.3s ease;
+      cursor: pointer !important;
+      object-fit: cover;
+    }
+    & figure:hover {
+      transform: scale(0.98);
+      transition: transform 0.5s ease;
+    }
+    /* play-icon overlay -------------------------------------------------- */
+    & figure[data-videolink], & figure[data-ytubelink] {
+      position: relative;
+      cursor: pointer;
+    }
+    & figure[data-videolink]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-ytubelink]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-videolink='']::before, & figure:not([data-videolink])::before {
+      display: none;
+    }
+    & figure[data-ytubelink='']::after, & figure:not([data-ytubelink])::after {
+      display: none;
+    }
+  }
+
+  .gallery-item-two {
+    position: relative;
+    /* Accessibility enhancements */
+    &:focus-within {
+      outline: 3px solid #007bff;
+      outline-offset: 2px;
+    }
+    & figure {
+      aspect-ratio: 1;
+      overflow: hidden;
+      margin: 0;
+      border-radius: calc(var(--radius) * 2);
+    }
+    & img {
+      transition: transform 0.3s ease;
+      cursor: pointer !important;
+      object-fit: cover;
+    }
+    & figure:hover {
+      transform: scale(0.98);
+      transition: transform 0.5s ease;
+    }
+    /* play-icon overlay -------------------------------------------------- */
+    & figure[data-videolink], & figure[data-ytubelink] {
+      position: relative;
+      cursor: pointer;
+    }
+    & figure[data-videolink]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-ytubelink]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-videolink='']::before, & figure:not([data-videolink])::before {
+      display: none;
+    }
+    & figure[data-ytubelink='']::after, & figure:not([data-ytubelink])::after {
+      display: none;
+    }
+  }
+
+  .gallery-item-three {
+    position: relative;
+    /* Accessibility enhancements */
+    &:focus-within {
+      outline: 3px solid #007bff;
+      outline-offset: 2px;
+    }
+    & figure {
+      aspect-ratio: 1;
+      overflow: hidden;
+      margin: 0;
+      border-radius: calc(var(--radius) * 2);
+    }
+    & img {
+      transition: transform 0.3s ease;
+      cursor: pointer !important;
+      object-fit: cover;
+    }
+    & figure:hover {
+      transform: scale(0.98);
+      transition: transform 0.5s ease;
+    }
+    /* play-icon overlay -------------------------------------------------- */
+    & figure[data-videolink], & figure[data-ytubelink] {
+      position: relative;
+      cursor: pointer;
+    }
+    & figure[data-videolink]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-ytubelink]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35) url('/wp-content/uploads/common/video-play-icon-white.png') center / 24px no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      /* let clicks reach the <img> */
+    }
+    & figure[data-videolink='']::before, & figure:not([data-videolink])::before {
+      display: none;
+    }
+    & figure[data-ytubelink='']::after, & figure:not([data-ytubelink])::after {
+      display: none;
+    }
+  }
+
+  .gallery__grid--five {
+      display: grid;
+      gap: 10px;
+
+      @media (width >= 380px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (width >= 500px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @media (width >= 768px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      @media (width >= 992px) {
+        grid-template-columns: repeat(5, 1fr);
+      }
+  }
+</style>
+<script>
+  // @ts-nocheck — JavaScript; begin the script with // @ts-check to have astro check read it
+  function buildGallery(wrapperClass) {
+    const wrapper = document.querySelector('.' + wrapperClass); // <- look for wrapper
+    if (!wrapper) return;
+
+    const figures       = wrapper.querySelectorAll('figure'); // items inside
+    const lightbox        = wrapper.querySelector('.lightbox');
+    const lightboxImg     = wrapper.querySelector('.lightbox-content');
+    const lightboxVideo   = wrapper.querySelector('.lightbox-video');
+    const lightboxYt      = wrapper.querySelector('.lightbox-youtube');
+    const closeBtn        = wrapper.querySelector('.close');
+    const prevBtn         = wrapper.querySelector('.prev');
+    const nextBtn         = wrapper.querySelector('.next');
+    const descriptionEl   = wrapper.querySelector('.lightbox-description');
+
+    let currentIndex = 0;
+
+    /* 2. helpers --------------------------------------------------------- */
+    const disableScroll = () => document.body.style.overflow = 'hidden';
+    const enableScroll  = () => document.body.style.overflow = '';
+
+    const updateDescription = idx => {
+      const raw = figures[idx].querySelector('img').dataset.description || '';
+      descriptionEl.innerHTML = raw.trim().replace(/\\n/g, '<br>');
+      descriptionEl.style.display = raw.trim() ? 'block' : 'none';
+    };
+
+    const stopAllMedia = () => {
+      lightboxVideo.pause();
+      lightboxVideo.src = '';
+      lightboxYt.src = '';
+    };
+
+    const openLightbox = idx => {
+      currentIndex = idx;
+      const fig   = figures[currentIndex];
+      const vSrc  = fig.dataset.videolink;
+      const ytSrc = fig.dataset.ytubelink;
+
+      lightboxImg.style.display   = 'none';
+      lightboxVideo.style.display = 'none';
+      lightboxYt.style.display    = 'none';
+
+      if (vSrc) {                                    // local video
+        lightboxVideo.src = vSrc;
+        lightboxVideo.autoplay = true;
+        lightboxVideo.load();
+        lightboxVideo.style.display = 'block';
+      } else if (ytSrc) {                            // YouTube
+        lightboxYt.src = ytSrc + (ytSrc.includes('?') ? '&' : '?') + 'autoplay=1';
+        lightboxYt.style.display = 'block';
+      } else {                                        // plain image
+        lightboxImg.src = fig.querySelector('img').src;
+        lightboxImg.alt = fig.querySelector('img').alt;
+        lightboxImg.style.display = 'block';
+      }
+
+      updateDescription(currentIndex);
+      lightbox.classList.add('active');
+      disableScroll();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('active');
+      stopAllMedia();
+      enableScroll();
+    };
+
+    const move = step => {
+      stopAllMedia();
+      const next = (currentIndex + step + figures.length) % figures.length;
+      openLightbox(next);
+    };
+
+    /* 3. events ---------------------------------------------------------- */
+    figures.forEach((fig, idx) => {
+      const img = fig.querySelector('img');
+      ['click', 'keydown'].forEach(evt =>
+        img.addEventListener(evt, e => {
+          if (evt === 'click' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        })
+      );
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+
+  buildGallery('gallery-item-one');
+  buildGallery('gallery-item-two');
+  buildGallery('gallery-item-three');
+  buildGallery('gallery-item-four');
+  buildGallery('gallery-item-five');
+  buildGallery('gallery-item-six');
+  buildGallery('gallery-item-seven');
+  buildGallery('gallery-item-eight');
+  buildGallery('gallery-item-nine');
+  buildGallery('gallery-item-ten');
+  buildGallery('gallery-item-eleven');
+</script>

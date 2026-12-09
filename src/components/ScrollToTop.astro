@@ -1,0 +1,142 @@
+---
+---
+<button class="scroll-top scroll-top--visible" type="button" aria-label="Scroll to Top" hidden="hidden">
+  <span class="scroll-top__icon" aria-hidden="true">
+    <svg class="scroll-top__svg" width="24" height="24" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+      <path
+        d="m6 15 6-6 6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+      ></path></svg>
+  </span>
+  <span class="scroll-top__sr">Scroll to Top</span>
+</button>
+<style>
+  /* Scroll to Top */
+  .scroll-top {
+    position: fixed;
+    right: 1em;
+    bottom: 1em;
+    z-index: 499;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    border: 1px solid;
+    border-color: light-dark(black, white);
+    border-radius: 50px;
+    background-color: transparent;
+    color: light-dark(black, white);
+    cursor: pointer;
+    opacity: 0;
+    /* default invisible */
+    pointer-events: none;
+    /* not clickable when hidden */
+    transition: opacity 0.3s ease;
+    /* fade in/out */
+    &:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
+  .scroll-top--visible {
+    opacity: 1;
+    pointer-events: auto;
+    /* clickable again */
+  }
+
+  .scroll-top__icon {
+    line-height: 0;
+    display: inline-flex;
+  }
+
+  .scroll-top__svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .scroll-top__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+</style>
+<script>
+  // @ts-nocheck — JavaScript; begin the script with // @ts-check to have astro check read it
+  /**
+   * Smooth fade-in on first show by separating "unhide" and "add class"
+   * across frames. Subsequent shows fade normally.
+   *
+   * Requires CSS:
+   * .scroll-top { opacity:0; pointer-events:none; transition:opacity .3s ease; }
+   * .scroll-top[hidden] { display:none !important; }
+   * .scroll-top--visible { opacity:1; pointer-events:auto; }
+   */
+  (function initScrollTop(){
+    const btn = document.querySelector('.scroll-top');
+    if (!btn) return;
+
+    const root = document.scrollingElement || document.documentElement;
+    const SHOW_AFTER = 300; // px
+
+    // Known-good starting state
+    btn.hidden = true;
+    btn.classList.remove('scroll-top--visible');
+    btn.setAttribute('aria-hidden', 'true');
+
+    // Ensure smooth scroll respects reduced motion
+    function scrollToTop(e){
+      e.preventDefault();
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      (root.scrollTo || window.scrollTo).call(root, { top: 0, behavior });
+    }
+
+    function show(){
+      if (btn.hidden) {
+        // 1) Unhide so it can animate
+        btn.hidden = false;
+        btn.setAttribute('aria-hidden', 'false');
+        // 2) Wait for a paint, then add the class so opacity can transition
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            btn.classList.add('scroll-top--visible');
+          });
+        });
+      } else {
+        btn.classList.add('scroll-top--visible');
+        btn.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    function hide(){
+      btn.classList.remove('scroll-top--visible');
+      btn.setAttribute('aria-hidden', 'true');
+      // Do NOT re-apply [hidden]; keeping it in DOM allows the fade-out transition.
+    }
+
+    function update(){
+      const y = root.scrollTop || window.scrollY || 0;
+      if (y > SHOW_AFTER) show(); else hide();
+    }
+
+    btn.addEventListener('click', scrollToTop);
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    addEventListener('load', update);
+    addEventListener('pageshow', update); // handle bfcache restores
+
+    // Kick off after initial paint to avoid any flash
+    requestAnimationFrame(update);
+  })();
+</script>

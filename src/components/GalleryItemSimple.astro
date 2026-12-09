@@ -1,0 +1,44 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  description?: string;
+  videoLink?: string;
+  ytLink?: string;
+  focal?: string;
+}
+const { src = "/images/gallery-placeholder.jpg", alt = "", description = "", videoLink = "", ytLink = "", focal = "center" } = Astro.props;
+---
+<li class="gallery-item__wrapper" builder-data-element="div">
+  <figure class="gallery-item" data-videolink={videoLink} data-ytubelink={ytLink} builder-data-element="figure">
+    <img class="gallery-item__media" builder-data-element="image" src={src} alt={alt} sizes="(min-width: 60rem) 33vw, (min-width: 40rem) 50vw, 100vw" loading="lazy" decoding="async" data-description={description} data-focal={focal} />
+  </figure>
+</li>
+<style>
+  /* Gallery Item Simple */
+  .gallery-item__media {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+    object-position: 50% 50%;
+    &[data-focal="top"] {
+      object-position: 50% 0%;
+    }
+    &[data-focal="bottom"] {
+      object-position: 50% 100%;
+    }
+    &[data-focal="left"] {
+      object-position: 0% 50%;
+    }
+    &[data-focal="right"] {
+      object-position: 100% 50%;
+    }
+  }
+
+  .gallery-item {
+    position: relative;
+    inline-size: 100%;
+  }
+</style>
